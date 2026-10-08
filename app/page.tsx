@@ -1,69 +1,128 @@
 import Image from "next/image";
+import Link from "next/link";
+import { Reveals } from "./components/site-motion";
+import {
+  AddonGrid, Configurator, HeroWords, Portal, Ribbons, StageScrub, Standard, WorkTrack,
+} from "./components/sections";
+import { ADDONS, PACKAGES, PHOTOS, READINGS, VEHICLE_CLASSES } from "./lib/data";
+
+const STANDARD =
+  "Most of the valley sells shine. We sell a reading. Every car is inspected under correction lighting and measured before a pad touches it, one vehicle in the bay at a time, then coated in a climate-controlled room and handed back with the warranty in writing. The quote is the price. The gloss is a number.";
+
+const RIBBONS = [
+  "Ceramic coating · Paint correction · Detailing · Window tint · PPF · Marine · ",
+  "9H+ · 3–10 yr · Evans Ct · 500+ vehicles · 5.0 Google · One car at a time · ",
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main>
+      <Reveals />
+
+      {/* 01 — HERO */}
+      <section className="hero dark">
+        <div className="hero-photo">
+          <Image src={PHOTOS.hero} alt="" fill priority sizes="70vw" />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <span className="reg-v" aria-hidden />
+        <span className="reg-h" aria-hidden />
+        <span className="reg-cross" aria-hidden />
+        <div className="hero-inner">
+          <div className="rule-line eyebrow hero-fade">
+            <span className="mono"><i className="tick" />01 / KELOWNA CERAMIC COATING &amp; DETAILING STUDIO</span>
+          </div>
+          <div className="hero-grid">
+            <HeroWords />
+            <dl className="stats mono hero-fade">
+              {READINGS.map(([k, v]) => (
+                <div key={k}><dt>{k}</dt><dd className="red">{v}</dd></div>
+              ))}
+            </dl>
+          </div>
+          <div className="hero-foot hero-fade">
+            <p className="hero-intro">
+              Correction, coating and tint, measured before it&apos;s polished and quoted before it&apos;s booked.
+              Move across the letters. That&apos;s the finish changing.
+            </p>
+            <div className="hero-cta">
+              <Link href="/book" className="btn-outline btn-red mono">BOOK THE BAY →</Link>
+              <Link href="#shield" className="mono link-quiet">BUILD YOUR SHIELD ↓</Link>
+            </div>
+          </div>
         </div>
-      </main>
-    </div>
+        <Ribbons lines={RIBBONS} />
+      </section>
+
+      {/* 02 — UNDER THE CLEAR COAT */}
+      <Portal />
+
+      {/* 03 — THE STANDARD */}
+      <Standard text={STANDARD} />
+
+      {/* 04 — THE PROCESS */}
+      <StageScrub />
+
+      {/* 05 — BUILD YOUR SHIELD */}
+      <Configurator />
+
+      {/* 06 — THE LEDGER */}
+      <section className="ledger dark" id="services">
+        <div className="rule-line"><span className="mono">06 / THE LEDGER</span></div>
+        <div className="ledger-grid">
+          <div>
+            <h2 className="section-title" data-reveal>Three details, three prices.</h2>
+            <table className="ledger-table">
+              <thead>
+                <tr>
+                  <th className="mono">PACKAGE</th>
+                  {VEHICLE_CLASSES.map((c) => <th key={c} className="mono num">{c}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {PACKAGES.map((p) => (
+                  <tr key={p.name} data-reveal>
+                    <th>
+                      <span className="pkg-name">{p.name}</span>
+                      <span className="mono pkg-kind">{p.kind}{p.popular ? <span className="red"> · MOST BOOKED</span> : null}</span>
+                    </th>
+                    {p.prices.map((n, i) => <td key={i} className="num">${n}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <Link href="/services" className="mono link-quiet">EVERY LINE ITEM, EVERY TIER →</Link>
+          </div>
+          <div>
+            <h2 className="section-title" data-reveal>Add to any detail.</h2>
+            <AddonGrid items={ADDONS} />
+          </div>
+        </div>
+      </section>
+
+      {/* 07 — IN THE BAY */}
+      <section className="gallery paper" id="work">
+        <header className="gallery-head" data-reveal>
+          <div className="rule-line"><span className="mono">07 / IN THE BAY</span></div>
+          <h2 className="section-title">Shot under shop light, not retouched.</h2>
+        </header>
+        <div className="gallery-sub" data-reveal>
+          <p className="gallery-caption">recent work, Evans Ct.</p>
+          <p className="mono">SCROLL · {PHOTOS.work.length} VEHICLES</p>
+        </div>
+        <WorkTrack>
+          {PHOTOS.work.map((g, i) => (
+            <figure key={g.src} className="card">
+              <div className="card-img" style={{ height: g.h }}>
+                <div className="card-par">
+                  <Image src={g.src} alt={g.alt} fill sizes="580px" draggable={false} />
+                </div>
+                <span className="mono card-num">{String(i + 1).padStart(2, "0")}</span>
+              </div>
+              <figcaption className="mono">{g.caption}</figcaption>
+            </figure>
+          ))}
+        </WorkTrack>
+      </section>
+    </main>
   );
 }
